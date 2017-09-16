@@ -7,7 +7,7 @@ To do this you have these options:
 
 You can clone this new one and merge with a merge tool your changes into the new repository by
 
-   git clone https://github.com/ta4j/ta4j.git
+    git clone https://github.com/ta4j/ta4j.git
 
 or set new remote and merge via git:
 
