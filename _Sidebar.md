@@ -11,7 +11,10 @@
     * [[Backtesting]]
     * [[Live trading]]
     * [[Usage examples]]
+
+  * **Contributors**
     * [[Found a bug?]]
+    * [[How to contribute]]
 
   * **Miscellaneous**
     * [[Related projects]]
