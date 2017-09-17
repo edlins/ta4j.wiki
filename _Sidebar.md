@@ -11,6 +11,7 @@
     * [[Backtesting]]
     * [[Live trading]]
     * [[Usage examples]]
+    * [[Found a bug?]]
 
   * **Miscellaneous**
     * [[Related projects]]
