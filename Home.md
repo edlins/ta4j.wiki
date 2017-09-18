@@ -14,5 +14,3 @@ or set new remote and merge via git:
     git remote set-url origin https://github.com/ta4j/ta4j.git
     git fetch
     git merge
-
-[[_TOC_]]
