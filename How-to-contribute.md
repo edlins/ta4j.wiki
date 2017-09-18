@@ -1,6 +1,35 @@
-What is a contribution?
+## What is a contribution?
 
 In our terms a contribution is already to share a good analysed bug report [[Found a bug?]]
 If you want to go deeper and you want to contribute test cases, e.g. for a quality contribution (identify a bug) or to help us to keep the lib clean and stable.
 Or you have even a nice idea, which you would like to contribute as code?
 You are always welcome. We suggest you before you contribute a bigger work to get prior permission, since we want to verify first if the contribution will bring the lib forward. We will give quickly a feedback if we will accept the contribution.
+
+## How to contribute?
+In the most cases (e.g. bug fixes and little enhancements) you can create a pull request to the `develop` branch. For bigger improvements please open first an issue to discuss your plan. 
+
+You can fork and clone the repository and set up the develop branch:
+```
+// fork repositroy on Git UI from https://github.com/ta4j/ta4j.git to https://github.com/yourAccount/ta4j.git
+
+git clone https://github.com/yourAccount/ta4j.git
+cd ta4j
+git remote add develop https://github.com/yourAccount/ta4j.git
+git checkout develop
+```
+
+If necessary and coordinated, you can also create a new feature branch for bigger enhancements:
+```
+git checkout -b feature-*
+git push --set-upstream <remote-name> feature-*
+```
+
+After your changes on the corresponding branch
+```
+git add myNewFiles.java
+git commit
+git push
+```
+The last step would be to do a pull request. If you want to do a pull-request from your forked to this repository the best way is to do is via Git UI
+
+[Introduction-create a pull request](https://www.digitalocean.com/community/tutorials/how-to-create-a-pull-request-on-github)
