@@ -21,7 +21,7 @@ git checkout develop
 If necessary and coordinated, you can also create a new feature branch for bigger enhancements:
 ```
 git checkout -b feature/*
-git push --set-upstream <remote-name> feature/*
+git push --set-upstream origin feature/*
 ```
 
 After your changes on the corresponding branch
