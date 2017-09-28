@@ -4,9 +4,9 @@ In our terms a contribution is already to share a good analysed bug report [[Fou
 If you want to go deeper and you want to contribute test cases, e.g. for a quality contribution (identify a bug) or to help us to keep the lib clean and stable.
 Or you have even a nice idea, which you would like to contribute as code?
 You are always welcome. We suggest you before you contribute a bigger work to get prior permission, since we want to verify first if the contribution will bring the lib forward. We will give quickly a feedback if we will accept the contribution.
-
+***
 ## How to contribute?
-In the most cases (e.g. bug fixes and little enhancements) you can create a pull request to the `develop` branch. For bigger improvements please open first an issue to discuss your plan. 
+In the most cases (e.g. bug fixes and little enhancements) you can create a pull request to the `develop` branch. For bigger improvements please open first an issue to discuss your plans. 
 
 You can fork and clone the repository and set up the develop branch:
 ```
@@ -31,5 +31,6 @@ git commit
 git push
 ```
 The last step would be to do a pull request. If you want to do a pull-request from your forked to this repository the best way is to do is via Git UI
+* [Introduction-create a pull request](https://www.digitalocean.com/community/tutorials/how-to-create-a-pull-request-on-github)
 
-[Introduction-create a pull request](https://www.digitalocean.com/community/tutorials/how-to-create-a-pull-request-on-github)
+**Please make sure to maintain the _CHANGELOG.md_ file if you add, fix or enhance something**
