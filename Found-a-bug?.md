@@ -1,5 +1,3 @@
-# You have found a bug?
-
 We are sorry about this. Anyway we are willing to keep the codebase free of bugs. For this we need your help!
 Please share us following details in a bug report:
 
