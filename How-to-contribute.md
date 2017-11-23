@@ -27,11 +27,18 @@ git push --set-upstream origin feature/*
 
 If you have finished your work, please make sure to maintain the _CHANGELOG.md_ file if you have added, fixed or enhanced something.
 ```
-git add myNewFiles.java
+git add myNewFiles.java CHANGELOG.md 
 git commit
 git push
 ```
-The last step would be to do a pull request from your branch to the `develop` branch of the ta4j repository. If you want to do a pull-request, the best way is to do is via Git UI:
+The last step would be to do a pull request **from your branch to the `develop` branch of the ta4j repository**. If you want to do a pull-request, the best way is to do is via Git UI:
 * [Introduction-create a pull request](https://www.digitalocean.com/community/tutorials/how-to-create-a-pull-request-on-github) (you have to change the base branch from `master` to `develop` at the last step)
 
+## Coding rules and conventions
+
+### General
+(coming soon)
+
+### Indicators
+(coming soon)
 
