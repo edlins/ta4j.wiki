@@ -6,7 +6,8 @@ Or you have even a nice idea, which you would like to contribute as code?
 You are always welcome. We suggest you before you contribute a bigger work to get prior permission, since we want to verify first if the contribution will bring the lib forward. We will give quickly a feedback if we will accept the contribution.
 ***
 ## How to contribute?
-In the most cases (e.g. bug fixes and little enhancements) you can create a pull request to the `develop` branch. For bigger improvements please open first an issue to discuss your plans. 
+In the most cases (e.g. bug fixes and little enhancements) you can create a pull request to the `develop` branch. For bigger improvements please open an issue to discuss your plans.
+* **Pull requests to the `master `branch will not be accepted**
 
 You can fork and clone the repository and set up the develop branch:
 ```
