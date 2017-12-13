@@ -1,6 +1,6 @@
   * **Ta4j**
     * [[Release notes]]
-    * [Javadoc (0.9 from eu.verdelhan)](https://oss.sonatype.org/service/local/repositories/releases/archive/eu/verdelhan/ta4j/0.9/ta4j-0.9-javadoc.jar/!/index.html)
+    * [Javadoc (0.10)](https://oss.sonatype.org/service/local/repositories/releases/archive/org/ta4j/ta4j-core/0.10/ta4j-core-0.10-javadoc.jar/!/index.html)
     * [[Roadmap]]
 
   * **User's guide**
