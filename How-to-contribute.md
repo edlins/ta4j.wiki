@@ -37,8 +37,18 @@ The last step would be to do a pull request **from your branch to the `develop` 
 ## Coding rules and conventions
 
 ### General
-(coming soon)
+(in progress..)<br>
+First things first: Feel free to write awesome code! Do not hesitate to open an issue or a pull request because you fear making a mistake. Others can review your code, give you tipps and can correct you.
+* Be aware that your code is easily legible and transparent.
+## hints
+* use `int startIndex = timeSeries.getBeginIndex()` instead of `int startIndex = 0` to get the first valid index of a TimeSeries.
+* Decimal.min(other) and Decimal.minus(other)
 
 ### Indicators
-(coming soon)
+(in progress..) <br>
+If you want to add a new indicator to this repository, please open an issue first to discuss your plans.
+
+* Every indicator needs a test class in the corresponding package:
+    * src -> main -> java -> org -> ta4j -> core -> indicators -> NewIndicator.java
+    * src -> test -> java -> org -> ta4j -> core -> indicators -> NewIndicatorTest.java
 
