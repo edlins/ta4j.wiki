@@ -7,7 +7,7 @@ This section contains libraries which extend the functionality of ta4j, but were
 | --- | --- | --- |
 |quandl_loader|Data loader that pulls data from quandl.com|[GitHub](https://github.com/edouardswiac/ta4j/blob/f400c17a59013aba8a056626828f7cfa2d48adb1/ta4j-examples/src/main/java/ta4jexamples/loaders/QuandlTicksLoader.java)|
 |Lib_ConvertTimeSeriesObjects| Converts between different timeseries representations (JFree, TA4J, JTable) and offers a detection of the dominant frequency of tick data| [GitHub](https://github.com/ElMoe/Lib_ConvertTimeSeriesObjects) |
-|ta4j-charting|Charting application for ta4j to plott trading records, time series and indicators|[GitHub](https://github.com/team172011/ta4j-charting)|
+|TAcharting|A charting application for ploting indicators trading records, time series and indicators|[GitHub](https://github.com/team172011/TAcharting)|
 
 ### Libraries using ta4j
 This section contains other libraries which make use of ta4j:
