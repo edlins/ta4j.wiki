@@ -7,7 +7,8 @@ You are always welcome. We suggest you before you contribute a bigger work to ge
 ***
 ## How to contribute?
 In the most cases (e.g. bug fixes and little enhancements) you can create a pull request to the `develop` branch. For bigger improvements please open an issue to discuss your plans.
-* **Pull requests to the `master `branch will not be accepted**
+* _Note_: **Pull requests to the `master `branch will not be accepted**
+* _Note_: **Pull requests with respect to items of the [Roadmap](https://github.com/ta4j/ta4j/wiki/Roadmap) are very welcome!**
 
 You can fork and clone the repository and set up the develop branch:
 ```
@@ -25,7 +26,7 @@ git checkout -b feature/*
 git push --set-upstream origin feature/*
 ```
 
-If you have finished your work, please make sure to maintain the _CHANGELOG.md_ file if you have added, fixed or enhanced something.
+* _Note_: **If you have finished your work, please make sure to maintain the _CHANGELOG.md_ file if you have added, fixed or enhanced something.**
 ```
 git add myNewFiles.java CHANGELOG.md 
 git commit
@@ -38,13 +39,13 @@ The last step would be to do a pull request **from your branch to the `develop` 
 
 ### General
 (in progress..)<br>
-First things first: Feel free to write awesome code! Do not hesitate to open an issue or a pull request because you fear making a mistake. Others can review your code, give you tipps and can correct you.
+First things first: Feel free to write awesome code! Do not hesitate to open an issue or a pull request just because you fear making a mistake. Others can review your code, give you tips and can correct you.
 * Be aware that your code is easily legible and transparent.
 ## hints
 * use `int startIndex = timeSeries.getBeginIndex()` instead of `int startIndex = 0` to get the first valid index of a TimeSeries.
-* Decimal.min(other) and Decimal.minus(other)
+* Note the difference between `Decimal.min(other)` and` Decimal.minus(other)`
 
-### Indicators
+## Indicators
 (in progress..) <br>
 If you want to add a new indicator to this repository, please open an issue first to discuss your plans.
 
