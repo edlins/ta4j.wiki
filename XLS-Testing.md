@@ -91,7 +91,83 @@ For good measure, a single "magic value" is also included as a fail-safe catch a
 
 ## Criterion Spreadsheet
 
+An example of an XLS LTC criterion spreadsheet might be
+
+|   | A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1| GOLD weekly prices |
+| 2|
+| 3| Param  | Value |
+| 4| amount | 1000  |
+| 5| a      | 0.005 |
+| 6| b      | 0.2   |
+| 7|
+| 8|||||||in|||entryPrice||||||newAmount|totalCost|
+| 9|Date|Open|High|Low|Close|Volume|0|Buy|Sell|0|Amount|entryCost|profit|scaledAmount|exitCost|1000|0|
+|10|5/01/1979|229.35|229.7|219.5|224.8|121888889|0|0|0|0|1000|0|1|1000|0|1000|0|
+|11|12/01/1979|225.7|228|217.5|219.4|150522222|0|0|0|0|1000|0|1|1000|0|1000|0|
+|12|19/01/1979|220.15|237.5|216.6|237|152477778|0|0|0|0|1000|0|1|1000|0|1000|0|
+|13|26/01/1979|237.5|243.2|234|240.2|168800000|0|0|0|0|1000|0|1|1000|0|1000|0|
+|14|2/02/1979|240.25|243.5|232|242.5|149655556|1|1|0|242.5|1000|5.2|1|1000|0|994.8|5.2|
+|15|9/02/1979|242.55|257.55|240|247.3|140211111|1|0|0|242.5|994.8|0|1|994.8|0|994.8|5.2|
+|16|16/02/1979|248|253.3|240.5|250.6|133288889|1|0|0|242.5|994.8|0|1|994.8|0|994.8|5.2|
+|17|23/02/1979|251|258.8|248.5|255.7|107888889|0|0|1|242.5|994.8|0|1.054|1048.949|5.444|1043.505|10.644|
+|...|
+
+This criterion spreadsheet is very similar to the example indicator spreadsheet with a few key differences:
+- There are three parameters (instead of one)
+- There is a "state" column ("in", column G)
+- The calculation columns are completely different
+
 ### Trading Record
+
+A criterion evaluates a trading record.  There is no linear transaction cost if there is no trading record.  To test any criterion, a TimeSeries and a TradingRecord must be defined.  As with indicator testing, the TimeSeries data is contained in columns A - F.  With this criterion the TradingRecord is represented in the "state" column (G).  A value of 0 represents "no shares held" (no open trade).  A value of 1 represents "shares held" (open trade).  A transition from 0 to 1 represents a BUY order filled at the row with the 1.  A transition from 1 to 0 represents a SELL order filled at the row with the 0.  The actual distribution of 1's and 0's does not matter, and was randomly generated for this example.
+
+Above, a BUY was filled on Feb 2, and a SELL was filled on Feb 23.  Two additional columns, Buy (H) and Sell (I), have been added to aid interpretation and to simplify the formulas.  It is important that these columns accurately reflect transitions in the in column (G) or the calculated criterion values will not be consistent with the trading record.
+
+### Formulas
+
+These are the formulas in row 10 with explanations.  Note how each of the formulas is relatively simple and easy to validate.  Also note how some columns use row 9 as an "initialization row" in order to simplify formulas by allowing them to refer to previous row values.  This is used anywhere a 9 appears in a row 10 formula, such as for entryPrice.
+
+**entryPrice**  Entry price of the current trade.  If there was a BUY just filled, entry price is close price.  Otherwise, entry price is previous entry price.
+```
+=IF(H10=1,E10,J9)
+```
+
+**amount**  Cash value of the trading account available for the next trade or applied to the current trade.  Amount is previous new amount.
+```
+=P9
+```
+
+**entryCost**  Transaction cost of entering the current trade.  If there was not a BUY just filled, entry cost is 0.  Otherwise, entry cost is amount * a-param + b-param.
+```
+=IF(H10=0,0,K10*$B$5+$B$6)
+```
+
+**profit**  Profit ratio of the just-closed trade.  If there was not a SELL just filled, profit is 1.  Otherwise, profit is close price / entry price.
+```
+=IF(I10=0,1,E10/J10)
+```
+
+**scaledAmount**  Ending cash value of the just-closed trade prior to exit cost deduction.  Scaled amount is amount * profit.
+```
+=K10*M10
+```
+
+**exitCost**  Cost of exiting the just-closed trade.  If there was not a SELL order just filled, exit cost is 0.  Otherwise, exit cost is scaled amount * a-param + b-param.
+```
+=IF(I10=0,0,N10*$B$5+$B$6)
+```
+
+**newAmount**  New cash value of trading account after deducting entry and exit costs.  New amount is scaled amount - entry cost - exit cost.
+```
+=N10-L10-O10
+```
+
+**totalCost**  Total cost of all transactions.  Total cost is previous total cost + entry cost of just-opened trade + exit cost of just-closed trade.  This is the final calculation column representing the criterion value at each bar (row).
+```
+=Q9+L10+O10
+```
 
 ## Criterion Test Class
 
