@@ -7,10 +7,12 @@ XLS testing is a method of creating JUnit test cases for indicators and criteria
 While all of this may seem complex, examples have been provided to facilitate copy-paste-edit development of indicator and criterion test classes and unit tests.  This workflow involves
 1) Copy candidate test class and spreadsheet
    - Copy from a class that is similar (if indicator test, pick indicator that takes same data in constructor)
-2) Edit the two constructor calls within the test class constructor
+2) In the spreadsheet, replace the calculation columns with new columns that correctly build the indicator or criterion
+   - Use as many intermediate calculation columns as necessary to make the logic easy to follow with simple formulas
+3) Edit the two constructor calls within the test class constructor
    - Fix the super() call to the correct ta4j criterion class, and fix the mapping from Object... params to the indicator's actual primitive type parameters
    - Fix the XLSIndicatorTest() constructor call to the correct XLS file name, criterion column number, and trading record column number
-3) Modify the getCriterion() calls to the parameters to test, and add in a few "magic number" checks
+4) Modify the getCriterion() calls to the parameters to test, and add in a few "magic number" checks
 
 A good example IndicatorTest subclass that takes Indicator data is RSIIndicatorTest.
 A good example IndicatorTest subclass that takes TimeFrame data is ATRIndicatorTest.
@@ -60,6 +62,36 @@ The parameters section header has "Param" in it's first cell and signals the sta
 The data section header has "Date" in it's first cell and signals the start of the indicator data and calculations.  In this example, three bars of data are shown (Jan 5, Jan 12, and Jan 19).  After the Volume column, the calculation columns begin.  These columns contains formulas but the formula results are shown above.  There are four intermediate value columns (Gain, AvgGain, Loss, AvgLoss) and a final column (RSI).  It might have been even more clear if another intermediate value column for RS (relative strength) had been added and that value used in the final RSI column!
 
 Regardless, it's not hard to validate each intermediate calculation as well as the final calculation either by recalculating by hand, or by examining the column formulas, or both.  Logic flaws may be exposed in a way that is more apparent than in the ta4j Java implementation.
+
+### Formulas
+
+These are the formulas in row 16 with explanations.  Note how each of the formulas is relatively simple and easy to validate.
+
+**Gain**  Close price increase from the previous day to the current day.  If row 16 (first row), gain is 0.  Otherwise, gain is max of close price gain and 0 (positive or zero).
+```
+=IF(ROW()-ROW($A$16)=0,0,MAX(E16-E15,0))
+```
+
+**AvgGain**  Modified moving average of close price increases.  If row 16 (first row), average gain is gain.  Otherwise, gain is modified moving average of average gain over period given in length-param in cell B4.
+```
+=IF(ROW()-ROW($A$16)=0,G16,(1-1/$B$4)*H15+(1/$B$4)*G16)
+```
+
+**Loss**  Close price decrease from the previous day to the current day.  If row 16 (first row), loss is 0.  Otherwise, loss is max of close price loss and 0 (positive or zero).
+```
+=IF(ROW()-ROW($A$16)=0,0,MAX(E15-E16,0))
+```
+
+**AvgLoss**  Modified moving average of close price decreases.  If row 16 (first row), average loss is loss.  Otherwise, loss is modified moving average of average loss over period given in length-param in cell B4.
+```
+=IF(ROW()-ROW($A$16)=0,I16,(1-1/$B$4)*J15+(1/$B$4)*I16)
+```
+
+**RSI**  Relative strength index of close price.  If average loss is 0 and if average gain is 0, relative strength index is 0.  If average loss is 0 and if average gain is not 0, relative strength index is 100.  If average loss is not 0, relative strength index is normalized relative strength.
+```
+=IF(J16=0,IF(H16=0,0,100),100-100/(1+H16/J16))
+```
+
 
 ## Indicator Test Class
 
