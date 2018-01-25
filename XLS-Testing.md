@@ -1,6 +1,23 @@
 ## What is XLS Testing?
 
-XLS testing is a method of creating JUnit test cases for indicators and criteria.  XLS testing reads an XLS spreadsheet of bar data columns (date, open, high, low, close, and volume) and formula columns (intermediate calculations and final calculations) and uses the final calculations as the expected results in a JUnit test case.  As a special case, a criterion spreadsheet also has a column representing an arbitrary trading record (see Criteria below).  The ta4j indicator or criterion uses the same bar data to calculate the actual results.  Then, in standard JUnit style, the actual results are compared to the expected results.
+XLS testing is a method of creating JUnit test cases for indicators and criteria.  XLS testing reads an XLS spreadsheet of bar data columns (date, open, high, low, close, and volume) and formula columns (intermediate calculations and final calculations) and uses the final calculations as the expected results in a JUnit test case.  As a special case, a criterion spreadsheet also has a column representing an arbitrary trading record (see Criteria Spreadsheet below).  The ta4j indicator or criterion uses the same bar data to calculate the actual results.  Then, in standard JUnit style, the actual results are compared to the expected results.
+
+## Copy-Paste-Edit Quickstart
+
+While all of this may seem complex, examples have been provided to facilitate copy-paste-edit development of indicator and criterion test classes and unit tests.  This workflow involves
+1) Copy candidate test class and spreadsheet
+   - Copy from a class that is similar (if indicator test, pick indicator that takes same data in constructor)
+2) Edit the two constructor calls within the test class constructor
+   - Fix the super() call to the correct ta4j criterion class, and fix the mapping from Object... params to the indicator's actual primitive type parameters
+   - Fix the XLSIndicatorTest() constructor call to the correct XLS file name, criterion column number, and trading record column number
+3) Modify the getCriterion() calls to the parameters to test, and add in a few "magic number" checks
+
+A good example IndicatorTest subclass that takes Indicator data is RSIIndicatorTest.
+A good example IndicatorTest subclass that takes TimeFrame data is ATRIndicatorTest.
+A good example CriterionTest subclass is LinearTransactionCostCriterion.
+These are all found in ta4j-core/src/test/java/org/ta4j/core subfolders.  The XLS files are found in ta4j-core/src/test/resources/org/ta4j subfolders.
+
+
 
 ## Why XLS Testing?
 
@@ -121,13 +138,13 @@ This criterion spreadsheet is very similar to the example indicator spreadsheet 
 
 ### Trading Record
 
-A criterion evaluates a trading record.  There is no linear transaction cost if there is no trading record.  To test any criterion, a TimeSeries and a TradingRecord must be defined.  As with indicator testing, the TimeSeries data is contained in columns A - F.  With this criterion the TradingRecord is represented in the "state" column (G).  A value of 0 represents "no shares held" (no open trade).  A value of 1 represents "shares held" (open trade).  A transition from 0 to 1 represents a BUY order filled at the row with the 1.  A transition from 1 to 0 represents a SELL order filled at the row with the 0.  The actual distribution of 1's and 0's does not matter, and was randomly generated for this example.
+A criterion evaluates a trading record.  There is no linear transaction cost if there is no trading record.  To calculate() any criterion, a TimeSeries and a TradingRecord must be defined.  As with indicator testing, the TimeSeries data is contained in columns A - F.  With this criterion the TradingRecord is represented in the "state" column (G).  A value of 0 represents "no shares held" (no open trade).  A value of 1 represents "shares held" (open trade).  A transition from 0 to 1 represents a BUY order filled at the row with the 1.  A transition from 1 to 0 represents a SELL order filled at the row with the 0.  The actual distribution of 1's and 0's does not matter, and was randomly generated for this example.
 
 Above, a BUY was filled on Feb 2, and a SELL was filled on Feb 23.  Two additional columns, Buy (H) and Sell (I), have been added to aid interpretation and to simplify the formulas.  It is important that these columns accurately reflect transitions in the in column (G) or the calculated criterion values will not be consistent with the trading record.
 
 ### Formulas
 
-These are the formulas in row 10 with explanations.  Note how each of the formulas is relatively simple and easy to validate.  Also note how some columns use row 9 as an "initialization row" in order to simplify formulas by allowing them to refer to previous row values.  This is used anywhere a 9 appears in a row 10 formula, such as for entryPrice.
+These are the formulas in row 10 with explanations.  Note how each of the formulas is relatively simple and easy to validate.  Also note how some columns use row 9 as an "initialization row" in order to simplify formulas by allowing them to refer to previous row values.  This is used anywhere a 9 appears in a row 10 formula, such as for entryPrice.  Finally, note that the initialization value of newAmount is the value of the amount parameter in cell B4.
 
 **entryPrice**  Entry price of the current trade.  If there was a BUY just filled, entry price is close price.  Otherwise, entry price is previous entry price.
 ```
@@ -171,18 +188,45 @@ These are the formulas in row 10 with explanations.  Note how each of the formul
 
 ## Criterion Test Class
 
+Similar to indicators, to build XLS criterion unit tests a criterion test class must be developed.  One such class appears like
+```
+public class LinearTransactionCostCriterionTest extends CriterionTest {
+
+    private ExternalCriterionTest xls;
+
+    public LinearTransactionCostCriterionTest() throws Exception {
+        super((params) -> new LinearTransactionCostCriterion((double) params[0], (double) params[1], (double) params[2]));
+        xls = new XLSCriterionTest(this.getClass(), "LTC.xls", 16, 6);
+}
+```
+
 ### CriterionTest
+
+An XLS criterion test class must extend (or contain) the CriterionTest class, which provides standard methods for generating ta4j criteria.  The test class constructor calls the CriterionTest constructor with the criterion's factory lambda function.  This allows for standard construction of the ta4j criterion via CriterionTest#getCriterion(params) within the unit tests.  Note that the criterion is built from parameters only (no data) because ta4j criteria are constructed from only parameters.  The data is only passed to the criterion when the AnalysisCriterion#calculate(TimeSeries series, TradingRecord tradingRecord) method is called.
 
 ### ExternalCriterionTest
 
+The XLS criterion test class also contains an ExternalCriterionTest object, which provides standard methods for extracting data and calculating criteria from an external calculator.  The test class constructor initializes this object to an XLSCriterionTest object with the test class (to get the path to the file resources), XLS file name, and two column numbers.  The zero-based column numbers indicates which column in the XLS file contains the final indicator calculation values, and which column contains the states representing the trading record.  In this case the first column number is 16 where 0 is A, so it's column Q in our example above which contains the linear transaction cost final calculation values.  The second column number is 6, so it's column G which contains the state values showing the trading record.
+
 ### Criterion XLS Unit Tests
 
-## Copy-Paste-Edit
+Now that these objects are initialized, standardized unit tests may be created and executed like
+```
+    @Test
+    public void externalData() throws Exception {
+        TimeSeries xlsSeries = xls.getSeries();
+        TradingRecord xlsTradingRecord = xls.getTradingRecord();
+        double value;
 
-While all of this may seem complex, examples have been provided to facilitate copy-paste-edit development of indicator and criterion test classes and unit tests.  This workflow involves
-1) Copy candidate test class
-   - Copy from a class that uses the same data type (like ATR TimeSeries vs RSI Indicator)
-2) Edit the two constructor calls within the test class constructor
-   - Fix the super() call to the correct ta4j indicator class, and fix the mapping from Object... params to the indicator's actual parameters
-   - Fix the XLSIndicatorTest() constructor call to the correct XLS file name and indicator column number
-3) Modify the getIndicator() calls to the parameters to test, and add in a few "magic number" checks
+        value = getCriterion(1000d, 0.005, 0.2).calculate(xlsSeries, xlsTradingRecord);
+        assertEquals(xls.getFinalCriterionValue(1000d, 0.005, 0.2).doubleValue(), value, TATestsUtils.TA_OFFSET);
+        assertEquals(843.5492, value, TATestsUtils.TA_OFFSET);
+```
+xls.getSeries() extracts the TimeSeries data from the XLS spreadsheet file, just like indicator testing.  xls.getTradingRecord() extracts the TradingRecord from the file.  Criterion parameters are passed to CriterionTest#getCriterion(params) to get the ta4j AnalysisCriterion.  AnalysisCriterion#calculate(TimeSeries series, TradingRecord tradingRecord) then takes the XLS TimeSeries and XLS TradingRecord and returns the double final criterion value as the actual value.
+
+xls.getFinalCriterionValue(params) modifies the parameters in the XLS spreadsheet file (in memory, not on disk!), re-calculates everything, and returns the new final criterion value from the spreadsheet as a Decimal.  Note that, as for indicator spreadsheets, there must be the same number of rows (or more) in the parameters section of the XLS file as there are parameters in the params list.  In this example, params can contain up to 5 parameters.  The sixth parameter will overwrite cell B9 which breaks the data section header!  If this example sheet is copied, the 5 rows of the parameter section should be adequate for just about any conceivable criterion.  If not, just add more rows to the parameter section, bumping down the data section.
+
+assertEquals(expected, actual) simply compares two criteria final values to ensure that they are the same.
+
+For good measure, a "magic value" is also included as a fail-safe catch against accidental comparison of a criterion to itself or other misconstructed test case or class.
+
