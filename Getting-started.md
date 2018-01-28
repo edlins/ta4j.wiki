@@ -5,6 +5,17 @@ About technical analysis:
   * [Wikipedia's article on Technical analysis](http://en.wikipedia.org/wiki/Technical_analysis)
   * [Basics of Technical Analysis](http://www.investopedia.com/university/technical/) (from [Investopedia](http://www.investopedia.com/))
 
+### Eclipse setup
+
+Ta4j is available on Maven. You can [create a Maven project](http://www.tech-recipes.com/rx/39279/create-a-new-maven-project-in-eclipse/) in eclipse and add the ta4j dependency to the pom.xml file.
+```
+<dependency>
+  <groupId>org.ta4j</groupId>
+  <artifactId>ta4j-core</artifactId>
+  <version>0.11</version>
+</dependency>
+```
+Another way could be to [clone this git repository](https://git-scm.com/book/en/v1/Git-Basics-Getting-a-Git-Repository) or to simply download this library and add the source code to your existing eclipse project.
 
 ### Getting started with ta4j
 
